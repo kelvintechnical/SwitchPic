@@ -1,0 +1,145 @@
+================================================================================
+SWITCHPIC – PROJECT SUMMARY
+================================================================================
+Completed: Full scaffold of the React Native (Expo) HEIC → JPG/PNG converter app.
+
+================================================================================
+WHAT'S BEEN DONE
+================================================================================
+
+1. PROJECT SETUP
+   - Expo with TypeScript (app.json, tsconfig.json, babel.config.js)
+   - package.json with all required deps: expo, expo-router, expo-image-picker,
+     expo-file-system, expo-media-library, expo-haptics, react-native-heic-converter,
+     zustand, AsyncStorage, @gorhom/bottom-sheet, react-native-reanimated, etc.
+   - Jest config and path alias (@/* → src/*)
+   - Target: iOS first, Android second (as requested)
+
+2. FOLDER STRUCTURE
+   - /src/components   – Reusable UI components
+   - /src/screens      – (Screens live under /app with expo-router)
+   - /src/utils        – Formatting, ID generation
+   - /src/hooks        – useAnalytics, useHaptics
+   - /src/types        – Central type definitions + expo/native module declarations
+   - /src/store        – Zustand store + preferences persistence
+   - /src/services     – Conversion, file system, media library, batch runner
+   - /app              – expo-router: _layout, index, results
+   - /__tests__        – Jest setup + unit/integration tests
+   - /assets           – Placeholder for icon.png / adaptive-icon.png
+
+3. CORE FEATURES IMPLEMENTED
+   - Home screen with "Select Images" button
+   - Multi-select from photo library (expo-image-picker, selectionLimit 50)
+   - Conversion settings via bottom sheet: output format (JPG/PNG), JPG quality
+     (60–100), preserve metadata toggle
+   - Batch conversion with per-image and overall progress (ConversionProgress UI)
+   - Save converted images to photo library (expo-media-library)
+   - Before/after file sizes on results screen (formatFileSize util)
+   - Success animation on completion (SuccessAnimation component)
+   - Error handling with retry (ErrorWithRetry component)
+
+4. TECHNICAL IMPLEMENTATION
+   - expo-image-picker for selection (mediaTypes: images, allowsMultipleSelection)
+   - HEIC conversion via react-native-heic-converter (iOS native; guarded when
+     module unavailable, e.g. Expo Go or Android)
+   - expo-file-system for file size checks and temp file cleanup
+   - Batch conversion runner (runBatchConversion) processes queue one-by-one,
+     updates Zustand, saves to library, deletes temp files
+   - Haptic feedback on actions (useHaptics: light, success, error, selection)
+   - User preferences persisted with AsyncStorage; hydrated on app load
+
+5. UI/UX
+   - Clean layout: primary/secondary buttons, queue card, settings sheet
+   - Bottom sheet for conversion settings (@gorhom/bottom-sheet)
+   - Progress bar + per-image status list during conversion
+   - Success animation (Reanimated) on results
+   - Error state with retry option
+   - Dark mode support via useColorScheme (text/background/card colors)
+
+6. STATE MANAGEMENT
+   - Zustand: useConversionStore (queue, jobItems, isConverting, overallProgress,
+     addToQueue, startConversion, updateJobItem, etc.)
+   - usePreferencesStore (outputFormat, jpgQuality, preserveMetadata)
+   - usePreferencesPersistence: load/save preferences from AsyncStorage
+
+7. TESTING
+   - __tests__/setup.ts: mocks for expo-file-system, expo-image-picker,
+     expo-media-library, expo-haptics, react-native-heic-converter, AsyncStorage
+   - Unit tests: format.ts (formatFileSize, sliderToQuality, qualityToSlider)
+   - Service tests: conversionService (getFileSizeBytes, convertOne, deleteFile)
+     with mocked native module and file system
+
+8. ADDITIONAL
+   - Permission handling: request before picker; save permission before saving
+     to library; graceful messaging if denied
+   - Temp file cleanup after saving to library (deleteFile in batch runner)
+   - Analytics hook (useAnalytics) prepared for future monitoring; currently
+     logs in __DEV__
+   - Comprehensive comments in code for native module usage and file operations
+
+================================================================================
+FILES CREATED (OVERVIEW)
+================================================================================
+
+Root:
+  package.json, app.json, tsconfig.json, babel.config.js, jest.config.js,
+  README.md, summary.txt
+
+App (expo-router):
+  app/_layout.tsx      – Root layout, SafeArea, GestureHandler, preference hydration
+  app/index.tsx        – Home: Select Images, queue, settings sheet, convert, progress modal
+  app/results.tsx      – Success animation, before/after sizes, Done
+
+Src – types:
+  src/types/index.ts           – QueuedImage, ConversionResult, UserPreferences, etc.
+  src/types/expo.d.ts          – Declaration for react-native-heic-converter
+
+Src – utils:
+  src/utils/format.ts          – formatFileSize, sliderToQuality, qualityToSlider
+  src/utils/id.ts              – generateId
+  src/utils/index.ts           – re-exports
+
+Src – hooks:
+  src/hooks/useAnalytics.ts    – track() stub for future analytics
+  src/hooks/useHaptics.ts      – light, medium, success, error, selection
+  src/hooks/index.ts           – re-exports
+
+Src – store:
+  src/store/useConversionStore.ts       – Queue + job state (Zustand)
+  src/store/usePreferencesPersistence.ts – AsyncStorage load/save for preferences
+  src/store/index.ts                    – re-exports
+
+Src – services:
+  src/services/conversionService.ts   – convertOne, getFileSizeBytes, deleteFile
+  src/services/mediaLibraryService.ts – requestSavePermission, saveToLibrary
+  src/services/conversionRunner.ts     – runBatchConversion
+  src/services/index.ts                – re-exports
+
+Src – components:
+  src/components/SettingsBottomSheet.tsx – Format JPG/PNG, quality slider, metadata toggle
+  src/components/ConversionProgress.tsx – Overall bar + per-image list
+  src/components/SuccessAnimation.tsx   – Checkmark + title/subtitle
+  src/components/ErrorWithRetry.tsx      – Message + Retry button
+  src/components/index.ts                – re-exports
+
+Tests:
+  __tests__/setup.ts
+  __tests__/utils/format.test.ts
+  __tests__/services/conversionService.test.ts
+
+Assets:
+  assets/.gitkeep   – Reminder to add icon.png and adaptive-icon.png
+
+================================================================================
+NEXT STEPS (OPTIONAL)
+================================================================================
+
+- Add icon.png and adaptive-icon.png under assets/ (or use Expo asset workflow).
+- Run on device: npx expo run:ios (development build required for HEIC conversion;
+  Expo Go does not include the native HEIC module).
+- Extend tests: integration tests for batch runner, mock navigation for screens.
+- Wire useAnalytics to a real analytics provider when ready.
+- On Android, consider an alternative or fallback for HEIC if the native module
+  is limited.
+
+================================================================================

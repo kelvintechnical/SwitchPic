@@ -1,0 +1,52 @@
+{
+  "expo": {
+    "name": "SwitchPic",
+    "slug": "switchpic",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "scheme": "switchpic",
+    "userInterfaceStyle": "automatic",
+    "newArchEnabled": true,
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.switchpic.app",
+      "infoPlist": {
+        "NSPhotoLibraryUsageDescription": "SwitchPic needs access to your photo library to select HEIC images and save converted JPG/PNG files.",
+        "NSPhotoLibraryAddUsageDescription": "SwitchPic needs permission to save converted images to your photo library.",
+        "NSCameraUsageDescription": "SwitchPic can optionally take photos to convert (HEIC to JPG/PNG)."
+      }
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#1c1c1e"
+      },
+      "package": "com.switchpic.app",
+      "permissions": [
+        "READ_EXTERNAL_STORAGE",
+        "WRITE_EXTERNAL_STORAGE",
+        "READ_MEDIA_IMAGES"
+      ]
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "SwitchPic needs access to your photos to select HEIC images for conversion."
+        }
+      ],
+      [
+        "expo-media-library",
+        {
+          "photosPermission": "Allow SwitchPic to save converted images to your photo library.",
+          "savePhotosPermission": "Allow SwitchPic to save converted images."
+        }
+      ]
+    ],
+    "experiments": {
+      "typedRoutes": true
+    }
+  }
+}

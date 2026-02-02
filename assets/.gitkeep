@@ -1,0 +1,4 @@
+# Add icon.png and adaptive-icon.png for Expo.
+# You can use: npx expo install (or generate assets with a tool).
+# icon.png: 1024x1024 recommended
+# adaptive-icon.png: 1024x1024 foreground for Android adaptive icon
